@@ -46,10 +46,10 @@ export function UploadPanel({
         }}
         className={cn(
           "mt-4 flex flex-col items-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors",
-          dragging ? "border-violet bg-accent" : "bg-muted/50",
+          dragging ? "border-brand bg-accent" : "border-input bg-muted/50 hover:border-brand/60",
         )}
       >
-        <Upload className="size-7 text-violet" aria-hidden="true" />
+        <Upload className="size-7 text-brand" aria-hidden="true" />
         <p className="mt-3 text-sm text-muted-foreground">{e.uploadDesc}</p>
         <Button variant="outline" className="mt-4" onClick={() => inputRef.current?.click()}>
           <FileJson />
@@ -92,7 +92,7 @@ export function UploadPanel({
         onClick={onVerify}
         disabled={busy || value.trim() === ""}
       >
-        {e.verify}
+        {busy ? e.verifying : e.verify}
       </Button>
     </section>
   );

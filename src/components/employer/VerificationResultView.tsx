@@ -67,7 +67,10 @@ export function VerificationResultView({
           <div className="min-w-0">
             <p
               data-testid="verification-status"
-              className={cn("font-display text-5xl leading-none uppercase", tone.text)}
+              className={cn(
+                "font-display text-4xl font-extrabold tracking-tight uppercase",
+                tone.text,
+              )}
             >
               {t.status[result.status]}
             </p>
@@ -131,7 +134,12 @@ export function VerificationResultView({
                 className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3"
               >
                 <span className="text-sm">{e.checks[check.key]}</span>
-                <span className={cn("inline-flex items-center gap-1.5 text-sm font-medium", s.className)}>
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 text-sm font-medium",
+                    s.className,
+                  )}
+                >
                   <s.Icon className="size-4" aria-hidden="true" />
                   {e.checkState[check.state]}
                 </span>

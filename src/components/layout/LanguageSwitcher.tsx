@@ -13,7 +13,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t.nav.language}
-      className="inline-flex shrink-0 items-center rounded-full border bg-card p-0.5"
+      className="inline-flex shrink-0 items-center rounded-full border bg-secondary p-0.5"
     >
       {OPTIONS.map((o) => (
         <button

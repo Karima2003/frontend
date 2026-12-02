@@ -36,3 +36,6 @@ use the editor.
 - Blockchain and backend access go only through the interfaces in `src/services` (`WalletConnector`, `CredentialVerifier`); components never import mock data or a chain library directly. Why: demo implementations get swapped for ethers.js/wagmi and REST later.
 - Demo implementations must report unperformed checks as `not_performed`, never as passed. Why: mock verification must not look cryptographically secure.
 - Mock records live in `src/data`; shared credential types in `src/types`. Why: one place to replace when real APIs arrive.
+- Every color is a token in `src/styles.css` with a value in both `:root` and `.dark`; components use token classes only. Why: light and dark mode must stay in sync on every page.
+- Theme is the `dark` class on `<html>`, set before paint by the inline script in `__root.tsx` and changed only through `useTheme()`. Why: avoids a flash of the wrong theme and hydration mismatches.
+- Dashboard sections (Student Wallet, Employer Portal) are selected by the `view` search param and rendered inside `DashboardShell`. Why: sections stay linkable and the sidebar is shared.

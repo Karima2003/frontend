@@ -19,7 +19,7 @@ export function StatusBadge({ status, className }: { status: StatusKind; classNa
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-current/15 px-2.5 py-1 text-xs font-semibold",
         tone,
         className,
       )}

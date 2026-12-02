@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -15,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
+import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/providers/ThemeProvider";
 import { WalletProvider } from "@/components/providers/WalletProvider";
 
 function NotFoundComponent() {
@@ -83,10 +85,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "DiplomaChain – Decentralized Academic Credential Verification" },
-      { name: "description", content: "Decentralized academic credential verification built on Self-Sovereign Identity, W3C DIDs, Verifiable Credentials and Ethereum." },
+      {
+        name: "description",
+        content:
+          "Decentralized academic credential verification built on Self-Sovereign Identity, W3C DIDs, Verifiable Credentials and Ethereum.",
+      },
       { name: "author", content: "DiplomaChain" },
       { property: "og:title", content: "DiplomaChain" },
-      { property: "og:description", content: "Decentralized academic credential verification built on Self-Sovereign Identity, W3C DIDs, Verifiable Credentials and Ethereum." },
+      {
+        property: "og:description",
+        content:
+          "Decentralized academic credential verification built on Self-Sovereign Identity, W3C DIDs, Verifiable Credentials and Ethereum.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -100,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
   }),
@@ -112,8 +122,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Sets the saved theme before first paint so the page never flashes the other one. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -126,21 +138,24 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        <WalletProvider>
-          <div className="flex min-h-screen flex-col">
-            <SiteHeader />
-            <main className="flex-1">
-              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-              <Outlet />
-            </main>
-            <SiteFooter />
-          </div>
-        </WalletProvider>
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <WalletProvider>
+            <div className="flex min-h-screen flex-col">
+              <SiteHeader />
+              <main key={pathname} className="flex-1 reveal">
+                {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                <Outlet />
+              </main>
+              <SiteFooter />
+            </div>
+          </WalletProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

@@ -2,24 +2,27 @@ import { cn } from "@/lib/utils";
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={cn("size-8", className)} aria-hidden="true">
-      <rect width="64" height="64" rx="14" className="fill-primary" />
-      <path
-        d="M32 12 50 20v12c0 11-7.5 18-18 21-10.5-3-18-10-18-21V20z"
-        fill="none"
-        className="stroke-primary-foreground"
-        strokeWidth="3.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="m24 32 6 6 11-12"
-        fill="none"
-        className="stroke-violet-soft"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <span
+      className={cn(
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-on-brand shadow-card",
+        className,
+      )}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor">
+        <path
+          d="M12 3 19.5 6.2v5c0 4.6-3.1 7.6-7.5 8.8-4.4-1.2-7.500-4.200-7.500-8.800v-5z"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="m8.8 11.8 2.300 2.300 4.200-4.600"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
   );
 }
 
@@ -27,8 +30,8 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
-      <span className="text-lg font-semibold tracking-tight">
-        Diploma<span className="text-violet">Chain</span>
+      <span className="font-display text-lg font-extrabold tracking-tight">
+        Diploma<span className="text-brand">Chain</span>
       </span>
     </span>
   );

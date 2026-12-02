@@ -8,7 +8,7 @@ export function DemoNotice({ children, className }: { children: ReactNode; class
     <div
       role="note"
       className={cn(
-        "flex items-start gap-3 rounded-lg border border-violet/25 bg-accent px-4 py-3 text-sm text-accent-foreground",
+        "flex items-start gap-3 rounded-lg border border-brand/20 bg-accent px-4 py-3 text-sm text-accent-foreground",
         className,
       )}
     >

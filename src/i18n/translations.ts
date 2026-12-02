@@ -10,6 +10,9 @@ export const en = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     language: "Language",
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
+    sections: "Sections",
   },
   common: {
     copy: "Copy",
@@ -29,6 +32,9 @@ export const en = {
   home: {
     badge: "SSI · W3C DID · Verifiable Credentials · Ethereum",
     title: "Academic credentials that speak for themselves.",
+    titleLead: "Academic credentials",
+    titleAccent: "that speak for themselves.",
+    heroPoints: ["Held by the graduate", "Open W3C standards", "Selective disclosure"],
     subtitle:
       "DiplomaChain lets universities issue diplomas as verifiable credentials, students hold them in their own wallet, and employers check them in seconds — without phone calls, PDFs or intermediaries.",
     getStarted: "Get Started",
@@ -116,6 +122,15 @@ export const en = {
     download: "Download credential (JSON)",
     downloadHint: "The full credential file can be uploaded in the Employer Portal.",
     loading: "Loading credentials…",
+    views: { overview: "Overview", credentials: "My diplomas", share: "Share" },
+    stats: {
+      total: "Total diplomas",
+      active: "Active",
+      revoked: "Revoked",
+      issuers: "Issuing institutions",
+    },
+    table: { diploma: "Diploma", issuer: "Issuer", issued: "Issued", status: "Status", view: "View" },
+    chooseDiploma: "Diploma to share",
     credentialId: "Credential ID",
     fields: {
       name: "Full name",
@@ -146,6 +161,19 @@ export const en = {
     scanUnavailable:
       "Camera scanning is not connected in this prototype. Upload a file or use a sample instead.",
     resultTitle: "Verification result",
+    views: { verify: "Verify", scan: "Scan QR code", history: "History" },
+    stats: {
+      total: "Checks this session",
+      valid: "Valid",
+      revoked: "Revoked",
+      invalid: "Invalid",
+    },
+    historyTitle: "Verification history",
+    historyEmpty: "No checks yet in this session. Verify a credential to see it here.",
+    historyNote: "History is kept only until you reload or leave this page.",
+    table: { credential: "Credential", issuer: "Issuer", time: "Checked at", result: "Result" },
+    unreadableShort: "Unreadable file",
+    verifying: "Verifying…",
     back: "Verify another credential",
     demoDisclaimer:
       "Simulated result. This prototype compares the file with local sample records. It does not check the cryptographic signature or read a blockchain, so it must not be used as real proof.",
@@ -237,6 +265,9 @@ export const fr: Dict = {
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     language: "Langue",
+    themeToDark: "Passer en mode sombre",
+    themeToLight: "Passer en mode clair",
+    sections: "Sections",
   },
   common: {
     copy: "Copier",
@@ -256,6 +287,9 @@ export const fr: Dict = {
   home: {
     badge: "SSI · W3C DID · Verifiable Credentials · Ethereum",
     title: "Des diplômes qui se prouvent d'eux-mêmes.",
+    titleLead: "Des diplômes",
+    titleAccent: "qui se prouvent d'eux-mêmes.",
+    heroPoints: ["Détenu par le diplômé", "Standards ouverts W3C", "Divulgation sélective"],
     subtitle:
       "DiplomaChain permet aux universités d'émettre des diplômes sous forme d'attestations vérifiables, aux étudiants de les conserver dans leur propre portefeuille et aux employeurs de les contrôler en quelques secondes — sans appels, sans PDF, sans intermédiaire.",
     getStarted: "Commencer",
@@ -343,6 +377,15 @@ export const fr: Dict = {
     download: "Télécharger l'attestation (JSON)",
     downloadHint: "Le fichier complet peut être importé dans le portail employeur.",
     loading: "Chargement des attestations…",
+    views: { overview: "Vue d'ensemble", credentials: "Mes diplômes", share: "Partager" },
+    stats: {
+      total: "Total des diplômes",
+      active: "Actifs",
+      revoked: "Révoqués",
+      issuers: "Établissements émetteurs",
+    },
+    table: { diploma: "Diplôme", issuer: "Émetteur", issued: "Émis le", status: "Statut", view: "Voir" },
+    chooseDiploma: "Diplôme à partager",
     credentialId: "Identifiant de l'attestation",
     fields: {
       name: "Nom complet",
@@ -373,6 +416,19 @@ export const fr: Dict = {
     scanUnavailable:
       "Le scan par caméra n'est pas connecté dans ce prototype. Importez un fichier ou utilisez un exemple.",
     resultTitle: "Résultat de la vérification",
+    views: { verify: "Vérifier", scan: "Scanner un QR code", history: "Historique" },
+    stats: {
+      total: "Contrôles de la session",
+      valid: "Valides",
+      revoked: "Révoqués",
+      invalid: "Invalides",
+    },
+    historyTitle: "Historique des vérifications",
+    historyEmpty: "Aucun contrôle pour cette session. Vérifiez une attestation pour la voir ici.",
+    historyNote: "L'historique est conservé jusqu'au rechargement ou à la fermeture de la page.",
+    table: { credential: "Attestation", issuer: "Émetteur", time: "Contrôlé le", result: "Résultat" },
+    unreadableShort: "Fichier illisible",
+    verifying: "Vérification…",
     back: "Vérifier une autre attestation",
     demoDisclaimer:
       "Résultat simulé. Ce prototype compare le fichier à des enregistrements d'exemple locaux. Il ne vérifie pas la signature cryptographique et ne lit aucune blockchain : il ne doit pas servir de preuve réelle.",
