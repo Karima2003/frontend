@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Routing uses TanStack Router file routes (`src/routes`); never add react-router-dom. Why: the stack is fixed.
+- All user-facing text comes from `src/i18n/translations.ts` via `useI18n()`; add every key to both `en` and `fr`. Why: the app is bilingual and the `Dict` type enforces parity.
+- Blockchain and backend access go only through the interfaces in `src/services` (`WalletConnector`, `CredentialVerifier`); components never import mock data or a chain library directly. Why: demo implementations get swapped for ethers.js/wagmi and REST later.
+- Demo implementations must report unperformed checks as `not_performed`, never as passed. Why: mock verification must not look cryptographically secure.
+- Mock records live in `src/data`; shared credential types in `src/types`. Why: one place to replace when real APIs arrive.
