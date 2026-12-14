@@ -11,7 +11,17 @@ export function ConnectWalletButton({ size = "default" }: { size?: "default" | "
 
   if (!account) {
     return (
-      <Button size={size} onClick={() => void connect()} disabled={connecting}>
+      <Button
+  size={size}
+  onClick={async () => {
+    try {
+      await connect();
+    } catch (error) {
+      alert(error instanceof Error ? error.message : String(error));
+    }
+  }}
+  disabled={connecting}
+>
         <Wallet />
         {t.nav.connect}
       </Button>

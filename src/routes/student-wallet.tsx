@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Building2,
@@ -9,10 +10,14 @@ import {
   Wallet,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { checkContractConnection } from "@/services/contracts";
 
 import { CopyButton } from "@/components/credentials/CopyButton";
 import { DemoNotice } from "@/components/credentials/DemoNotice";
-import { DashboardShell, type DashboardItem } from "@/components/dashboard/DashboardShell";
+import {
+  DashboardShell,
+  type DashboardItem,
+} from "@/components/dashboard/DashboardShell";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { ConnectWalletButton } from "@/components/layout/ConnectWalletButton";
 import { useI18n } from "@/components/providers/LanguageProvider";
@@ -24,13 +29,18 @@ import { SharePanel } from "@/components/student/SharePanel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import { credentialRepository, type HeldCredential } from "@/services/credentials";
+import {
+  credentialRepository,
+  type HeldCredential,
+} from "@/services/credentials";
 
 const VIEWS = ["overview", "credentials", "share"] as const;
 type StudentView = (typeof VIEWS)[number];
 
 export const Route = createFileRoute("/student-wallet")({
-  validateSearch: (search: Record<string, unknown>): { view?: StudentView } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { view?: StudentView } => {
     const view = VIEWS.find((v) => v === search["view"]);
     return view ? { view } : {};
   },
@@ -46,10 +56,43 @@ export const Route = createFileRoute("/student-wallet")({
 function StudentWallet() {
   const { t } = useI18n();
   const { account } = useWallet();
+
+  const [contractStatus, setContractStatus] =
+    useState<string>("Checking...");
+
+  useEffect(() => {
+    if (!account) return;
+
+    let cancelled = false;
+
+    checkContractConnection()
+      .then((result) => {
+        if (cancelled) return;
+
+        setContractStatus(
+          result.connectionCorrect
+            ? "Connected correctly to both contracts"
+            : `Wrong IssuerRegistry address: ${result.issuerRegistry}`,
+        );
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setContractStatus(
+            error instanceof Error ? error.message : "Connection failed",
+          );
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [account]);
+
   const s = t.student;
   const view = Route.useSearch().view ?? "overview";
   const navigate = Route.useNavigate();
-  const go = (next: StudentView) => void navigate({ to: ".", search: { view: next } });
+  const go = (next: StudentView) =>
+    void navigate({ to: ".", search: { view: next } });
 
   const [items, setItems] = useState<HeldCredential[] | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -61,21 +104,30 @@ function StudentWallet() {
       setSelectedId(null);
       return;
     }
+
     let cancelled = false;
+
     void credentialRepository.listForHolder(account.did).then((list) => {
       if (cancelled) return;
+
       setItems(list);
       setSelectedId(list[0]?.credential.id ?? null);
     });
+
     return () => {
       cancelled = true;
     };
   }, [account]);
 
-  const selected = items?.find((i) => i.credential.id === selectedId) ?? null;
+  const selected =
+    items?.find((i) => i.credential.id === selectedId) ?? null;
+
   const count = (status: HeldCredential["status"]) =>
     items ? items.filter((i) => i.status === status).length : null;
-  const issuers = items ? new Set(items.map((i) => i.credential.issuer.id)).size : null;
+
+  const issuers = items
+    ? new Set(items.map((i) => i.credential.issuer.id)).size
+    : null;
 
   const nav: DashboardItem<StudentView>[] = [
     { key: "overview", label: s.views.overview, icon: LayoutDashboard },
@@ -98,8 +150,13 @@ function StudentWallet() {
           <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-brand-gradient text-on-brand shadow-lift">
             <Wallet className="size-7" aria-hidden="true" />
           </div>
+
           <h2 className="mt-6 text-xl font-extrabold">{s.connectTitle}</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">{s.connectDesc}</p>
+
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+            {s.connectDesc}
+          </p>
+
           <div className="mt-7 flex justify-center">
             <ConnectWalletButton size="xl" />
           </div>
@@ -115,29 +172,53 @@ function StudentWallet() {
                   icon={GraduationCap}
                   testId="stat-total"
                 />
+
                 <StatCard
                   label={s.stats.active}
                   value={count("active")}
                   icon={CircleCheck}
                   tone="success"
                 />
+
                 <StatCard
                   label={s.stats.revoked}
                   value={count("revoked")}
                   icon={ShieldAlert}
                   tone="warning"
                 />
-                <StatCard label={s.stats.issuers} value={issuers} icon={Building2} />
+
+                <StatCard
+                  label={s.stats.issuers}
+                  value={issuers}
+                  icon={Building2}
+                />
               </div>
+
+              <section className="rounded-2xl border bg-card p-4 shadow-card">
+                <h3 className="text-sm font-semibold">
+                  Blockchain Connection
+                </h3>
+
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {contractStatus}
+                </p>
+              </section>
 
               <section className="rounded-2xl border bg-card p-6 shadow-card">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
                   <div className="min-w-0">
-                    <p className="text-xs text-muted-foreground">{s.didLabel}</p>
-                    <p className="mt-1 font-mono text-sm break-all" data-testid="student-did">
+                    <p className="text-xs text-muted-foreground">
+                      {s.didLabel}
+                    </p>
+
+                    <p
+                      className="mt-1 font-mono text-sm break-all"
+                      data-testid="student-did"
+                    >
                       {account.did}
                     </p>
                   </div>
+
                   <CopyButton value={account.did} />
                 </div>
               </section>
@@ -156,16 +237,24 @@ function StudentWallet() {
             <>
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {items === null
-                  ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-48 rounded-2xl" />)
+                  ? [0, 1, 2].map((i) => (
+                      <Skeleton
+                        key={i}
+                        className="h-48 rounded-2xl"
+                      />
+                    ))
                   : items.map((item) => (
                       <DiplomaCard
                         key={item.credential.id}
                         item={item}
                         selected={item.credential.id === selectedId}
-                        onSelect={() => setSelectedId(item.credential.id)}
+                        onSelect={() =>
+                          setSelectedId(item.credential.id)
+                        }
                       />
                     ))}
               </div>
+
               {selected && <DiplomaDetails item={selected} />}
             </>
           )}
@@ -173,7 +262,10 @@ function StudentWallet() {
           {view === "share" && (
             <>
               <section className="rounded-2xl border bg-card p-6 shadow-card">
-                <h2 className="text-sm font-semibold">{s.chooseDiploma}</h2>
+                <h2 className="text-sm font-semibold">
+                  {s.chooseDiploma}
+                </h2>
+
                 <div className="mt-3 flex flex-wrap gap-2">
                   {items === null ? (
                     <Skeleton className="h-9 w-64 rounded-full" />
@@ -197,8 +289,12 @@ function StudentWallet() {
                   )}
                 </div>
               </section>
+
               {selected && (
-                <SharePanel key={selected.credential.id} credential={selected.credential} />
+                <SharePanel
+                  key={selected.credential.id}
+                  credential={selected.credential}
+                />
               )}
             </>
           )}
